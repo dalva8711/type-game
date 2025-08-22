@@ -22,3 +22,16 @@ export const calculateAccuracyPercentage = (errors: number, total: number) => {
     
     return 0
 }
+
+export const calculateWPM = (totalCharacters: number, timeInSeconds: number) => {
+    if (timeInSeconds === 0) {
+        return 0
+    }
+    
+    // Standard WPM calculation: (characters / 5) / (time in minutes)
+    // Divide by 5 because average word length is considered 5 characters
+    const wordsTyped = totalCharacters / 5
+    const timeInMinutes = timeInSeconds / 60
+    
+    return Math.round(wordsTyped / timeInMinutes)
+}

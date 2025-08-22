@@ -1,4 +1,4 @@
-import { formatPercentage } from "@/lib/helpers"
+import { formatPercentage, calculateWPM } from "@/lib/helpers"
 import { motion } from "framer-motion"
 import { State } from "@/app/hooks/useEngine"
 
@@ -33,7 +33,8 @@ const Results = ({
             </motion.li>
             <motion.li initial={initial} animate={animate} transition={{ ...duration, delay: 0.5 }}>Accuracy: {formatPercentage(accuracyPercentage)}</motion.li>
             <motion.li initial={initial} animate={animate} transition={{ ...duration, delay: 0.7 }} className="text-red-500">Errors: {errors}</motion.li>
-            <motion.li initial={initial} animate={animate} transition={{ ...duration, delay: 0.9 }}>Total: {total} words</motion.li>
+            <motion.li initial={initial} animate={animate} transition={{ ...duration, delay: 0.9 }}>Total: {total} characters</motion.li>
+            <motion.li initial={initial} animate={animate} transition={{ ...duration, delay: 1.1 }}>WPM: {calculateWPM(total, 30)}</motion.li>
         </motion.ul>
     )
 }
